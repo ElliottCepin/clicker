@@ -8,11 +8,30 @@
 		<h1>Clicker</h1>
 	</header>
 	<p>Your score is: <span id="score">0</span></p>
-	<button id="clicker" onclick="incrementScore()">clicker</button>
+	<button id="clicker" onclick="update_score(1)">clicker</button><br><button onclick="buy_clicker()">Buy clicker</button>
 <script>
 var score = 0;
-function incrementScore() {
-	document.getElementById("score").innerHTML = ++score;
+var incrementer = 0;
+var running = false;
+
+function buy_clicker() {
+	if (score >= 10) {
+	score -= 10;
+	incrementer += 0.2;
+	if (!running) {
+	setInterval(() => {
+		score += incrementer;
+		update_score(incrementer);
+	}, 1000);
+	running = true;
+	}
+	}
+	update_score(0)
+}
+
+function update_score(n) {
+	score += n;
+	document.getElementById("score").innerHTML = parseInt(score);
 }
 </script>
 </body>
