@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Clicker</title>
+</head>
+<body>
+	<header>
+		<h1>Clicker</h1>
+	</header>
+	<p>Your score is: <span id="score">0</span></p>
+	<button id="clicker" onclick="incrementScore()">clicker</button>
+<script>
+var score = 0;
+function incrementScore() {
+	document.getElementById("score").innerHTML = ++score;
+}
+</script>
+</body>
+</html>
